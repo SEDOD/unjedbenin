@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a8a3f" />
+  <title>Jeu éducatif — UNJED-BENIN</title>
+  <meta name="description" content="Jouez et apprenez sur l'UNJED-BENIN : mots mêlés et texte à remettre en ordre." />
+  <link rel="icon" href="public/images/logo.jpeg" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="manifest" href="site.webmanifest" />
+</head>
+<body>
+  <!-- Header, footer et cookies : injectés automatiquement par
+     assets/js/components.js | comportements : assets/js/script.js. -->
+  <div data-header></div>
+
+  <main id="contenu">
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html" data-en="Home">Accueil</a> / <span data-en="Educational game">Jeu éducatif</span></div>
+        <h1 data-en="Educational game">Jeu éducatif</h1>
+        <p data-en="Have fun while discovering the values and actions of UNJED-BENIN.">Amusez-vous tout en découvrant les valeurs et les actions de l'UNJED-BENIN.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="game-tabs">
+          <button type="button" class="game-tab-btn active" data-tab="wordsearch" data-en="Word search">Mots mêlés</button>
+          <button type="button" class="game-tab-btn" data-tab="scramble" data-en="Rebuild the sentence">Texte à remettre en ordre</button>
+          <button type="button" class="game-tab-btn" data-tab="quiz" data-en="Timed quiz">Quiz chrono</button>
+          <button type="button" class="game-tab-btn" data-tab="dilemma" data-en="Civic dilemmas">Dilemmes citoyens</button>
+          <button type="button" class="game-tab-btn" data-tab="memory" data-en="Values memory">Mémoire des valeurs</button>
+          <button type="button" class="game-tab-btn" data-tab="budget" data-en="Solidarity budget">Budget solidaire</button>
+          <button type="button" class="game-tab-btn" data-tab="code" data-en="Secret code">Code secret</button>
+        </div>
+
+        <!-- MOTS MELES -->
+        <div class="game-panel active" id="panel-wordsearch">
+          <div class="section-head reveal" style="margin-bottom:24px;">
+            <span class="eyebrow" data-en="Find the words">Trouvez les mots</span>
+            <h2 data-en="Words about UNJED-BENIN">Mots liés à l'UNJED-BENIN</h2>
+            <p data-en="Click or touch the first letter of a word, then drag to the last letter.">Cliquez (ou touchez) la première lettre d'un mot, puis glissez jusqu'à la dernière lettre.</p>
+          </div>
+          <div class="wordsearch-wrap">
+            <div class="wordsearch-grid" id="ws-grid"></div>
+            <div class="ws-wordlist">
+              <h4 data-en="Words to find">Mots à trouver</h4>
+              <ul id="ws-word-list"></ul>
+            </div>
+          </div>
+          <p class="ws-status" id="ws-status"></p>
+          <div class="scramble-actions">
+            <button type="button" class="btn btn-green" id="ws-restart" data-en="New grid">Nouvelle grille</button>
+          </div>
+        </div>
+
+        <!-- TEXTE A REORDONNER -->
+        <div class="game-panel" id="panel-scramble">
+          <div class="section-head reveal" style="margin-bottom:24px;">
+            <span class="eyebrow" data-en="Rebuild the sentence">Reconstituez la phrase</span>
+            <h2 data-en="Put the words back in order">Remettez les mots dans l'ordre</h2>
+            <p data-en="Click the words in the right order to rebuild the sentence about UNJED-BENIN.">Cliquez sur les mots dans le bon ordre pour reconstituer la phrase sur l'UNJED-BENIN.</p>
+          </div>
+          <div class="scramble-card">
+            <div class="scramble-progress" id="scramble-progress">Phrase 1 / 5</div>
+            <div class="scramble-answer" id="scramble-answer"></div>
+            <div class="scramble-bank" id="scramble-bank"></div>
+            <p class="scramble-feedback" id="scramble-feedback"></p>
+            <div class="scramble-actions">
+              <button type="button" class="btn btn-green" id="scramble-check" data-en="Check">Vérifier</button>
+              <button type="button" class="btn btn-yellow" id="scramble-reset" data-en="Reset sentence">Réinitialiser</button>
+            </div>
+            <div class="scramble-reward" id="scramble-reward">
+              <h3 data-en="Well done!">Bravo !</h3>
+              <p id="scramble-reward-text"></p>
+              <div class="scramble-actions">
+                <button type="button" class="btn btn-green" id="scramble-restart" data-en="Play again">Rejouer</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- QUIZ CHRONOMÉTRÉ -->
+        <div class="game-panel" id="panel-quiz">
+          <div class="section-head" style="margin-bottom:24px;">
+            <span class="eyebrow" data-en="Increasing levels">Niveaux croissants</span>
+            <h2 data-en="Timed quiz">Quiz chronométré</h2>
+            <p data-en="Answer fast and right: 12 questions on UNJED-BENIN, values and citizenship.">Répondez vite et juste : 12 questions sur l'UNJED-BENIN, les valeurs et la citoyenneté.</p>
+          </div>
+          <div class="xg" id="xg-quiz"></div>
+        </div>
+
+        <!-- DILEMMES CITOYENS -->
+        <div class="game-panel" id="panel-dilemma">
+          <div class="section-head" style="margin-bottom:24px;">
+            <span class="eyebrow" data-en="Think before you act">Réfléchir avant d'agir</span>
+            <h2 data-en="Civic dilemmas">Dilemmes citoyens</h2>
+            <p data-en="Tricky situations where the Union's values guide your choices.">Des situations délicates où les valeurs de l'Union guident vos choix.</p>
+          </div>
+          <div class="xg" id="xg-dilemma"></div>
+        </div>
+
+        <!-- MÉMOIRE DES VALEURS -->
+        <div class="game-panel" id="panel-memory">
+          <div class="section-head" style="margin-bottom:24px;">
+            <span class="eyebrow" data-en="Focus">Concentration</span>
+            <h2 data-en="Values memory">Mémoire des valeurs</h2>
+            <p data-en="Find each value and its official definition.">Retrouvez chaque valeur et sa définition officielle.</p>
+          </div>
+          <div class="xg" id="xg-memory"></div>
+        </div>
+
+        <!-- BUDGET SOLIDAIRE -->
+        <div class="game-panel" id="panel-budget">
+          <div class="section-head" style="margin-bottom:24px;">
+            <span class="eyebrow" data-en="Responsible management">Gestion responsable</span>
+            <h2 data-en="Solidarity budget">Budget solidaire</h2>
+            <p data-en="A limited budget, priorities to reach: make the right choices.">Un budget limité, des priorités à atteindre : faites les bons choix.</p>
+          </div>
+          <div class="xg" id="xg-budget"></div>
+        </div>
+
+        <!-- CODE SECRET -->
+        <div class="game-panel" id="panel-code">
+          <div class="section-head" style="margin-bottom:24px;">
+            <span class="eyebrow" data-en="Logic">Logique</span>
+            <h2 data-en="Secret code">Code secret</h2>
+            <p data-en="Decode the Union's coded messages.">Déchiffrez les messages codés de l'Union.</p>
+          </div>
+          <div class="xg" id="xg-code"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-footer></div>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api-client.js"></script>
+  <script src="assets/js/components.js"></script>
+  <script src="assets/js/script.js"></script>
+  <script src="assets/js/pages/jeu.js" defer></script>
+  <script src="assets/js/pages/jeu-extra.js" defer></script>
+</body>
+</html>

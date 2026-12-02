@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a8a3f" />
+  <title>Multimédia — UNJED-BENIN</title>
+  <meta name="description" content="Galerie photo et vidéo de l'UNJED-BENIN : revivez nos formations, actions de solidarité, événements culturels et moments forts." />
+  <link rel="icon" href="public/images/logo.jpeg" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="manifest" href="site.webmanifest" />
+</head>
+<body>
+  <!-- Header, footer et cookies : injectés automatiquement par
+     assets/js/components.js | comportements : assets/js/script.js. -->
+  <div data-header></div>
+
+  <main id="contenu">
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html" data-en="Home">Accueil</a> / <span data-en="Multimedia">Multimédia</span></div>
+        <h1 data-en="Multimedia gallery">Galerie multimédia</h1>
+        <p data-en="Relive in images and videos the strong moments of our actions across Benin.">Revivez en images et en vidéos les moments forts de nos actions à travers le Bénin.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-en="Photo gallery">Galerie photo</span>
+          <h2 data-en="Our actions in pictures">Nos actions en images</h2>
+        </div>
+        <div class="gallery" id="gallery-static">
+          <figure class="gallery-item reveal"><img src="public/images/formation-real-3.jpg" alt="Atelier de formation des jeunes" /><figcaption data-en="Youth training workshop">Atelier de formation des jeunes</figcaption></figure>
+          <figure class="gallery-item reveal"><img src="public/images/leadership.png" alt="Conférence sur le leadership citoyen" /><figcaption data-en="Citizen leadership conference">Conférence sur le leadership citoyen</figcaption></figure>
+          <figure class="gallery-item reveal"><img src="public/images/solidarite.jpeg" alt="Action de solidarité communautaire" /><figcaption data-en="Community solidarity action">Action de solidarité communautaire</figcaption></figure>
+          <figure class="gallery-item reveal"><img src="public/images/culture.jpeg" alt="Événement culturel et artistique" /><figcaption data-en="Cultural and artistic event">Événement culturel et artistique</figcaption></figure>
+          <figure class="gallery-item reveal"><img src="public/images/assemblee-real-3.jpg" alt="Assemblée générale des membres" /><figcaption data-en="General assembly of members">Assemblée générale des membres</figcaption></figure>
+          <figure class="gallery-item reveal"><img src="public/images/jeunesse-real-1.jpg" alt="Rassemblement de la jeunesse engagée" /><figcaption data-en="Engaged youth gathering">Rassemblement de la jeunesse engagée</figcaption></figure>
+        </div>
+        <div class="gallery" id="gallery-dynamic" style="margin-top:16px;"></div>
+      </div>
+    </section>
+
+    <section class="section" style="background: var(--surface-2);">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-en="Videos">Vidéos</span>
+          <h2 data-en="Watch our reports">Regardez nos reportages</h2>
+        </div>
+        <div class="grid grid-3">
+          <article class="card video-card reveal">
+            <div class="video-thumb"><img src="public/images/leadership.png" alt="Reportage leadership" /><span class="play-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+            <div class="news-body"><h3 data-en="Citizen leadership program 2026">Programme de leadership citoyen 2026</h3></div>
+          </article>
+          <article class="card video-card reveal">
+            <div class="video-thumb"><img src="public/images/solidarite.jpeg" alt="Reportage solidarité" /><span class="play-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+            <div class="news-body"><h3 data-en="National solidarity campaign">Campagne nationale de solidarité</h3></div>
+          </article>
+          <article class="card video-card reveal">
+            <div class="video-thumb"><img src="public/images/culture.jpeg" alt="Reportage culture" /><span class="play-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+            <div class="news-body"><h3 data-en="Festival of Beninese youth culture">Festival de la culture des jeunes béninois</h3></div>
+          </article>
+        </div>
+        <div class="grid grid-3" id="videos-dynamic" style="margin-top:16px;"></div>
+        <div style="text-align:center; margin-top:2rem;" class="reveal">
+          <a href="#" class="btn btn-outline" data-en="Visit our YouTube channel">Visitez notre chaîne YouTube</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background: var(--surface-2);">
+      <div class="container">
+        <div class="cta-band cta-split reveal" style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;">
+          <div>
+            <span class="eyebrow" data-en="New">Nouveau</span>
+            <h2 style="margin:6px 0;" data-en="Test your knowledge of UNJED-BENIN">Testez vos connaissances sur l'UNJED-BENIN</h2>
+            <p style="margin:0;" data-en="Word search and rebuild-the-sentence game, based on our values and actions.">Jeu de mots mêlés et de phrase à reconstituer, autour de nos valeurs et de nos actions.</p>
+          </div>
+          <a href="jeu.html" class="btn btn-yellow" data-en="Play now">Jouer maintenant</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-footer></div>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api-client.js"></script>
+  <script src="assets/js/components.js"></script>
+  <script src="assets/js/script.js"></script>
+  <script src="assets/js/pages/multimedia.js" defer></script>
+</body>
+</html>

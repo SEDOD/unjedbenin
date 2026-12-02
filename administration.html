@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a8a3f" />
+  <title>Administration — UNJED-BENIN</title>
+  <meta name="description" content="Espace interne réservé aux administrateurs de l'UNJED-BENIN : publication d'annonces, documents et médias." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="public/images/logo.jpeg" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="manifest" href="site.webmanifest" />
+</head>
+<body>
+  <!-- Header, footer et cookies : injectés automatiquement par
+     assets/js/components.js | comportements : assets/js/script.js. -->
+  <div data-header></div>
+
+  <main id="contenu">
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html" data-en="Home">Accueil</a> / <span data-en="Administration">Administration</span></div>
+        <h1 data-en="Administration">Administration</h1>
+        <p data-en="Space reserved for UNJED-BENIN administrators.">Espace réservé aux administrateurs de l'UNJED-BENIN.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+
+        <!-- ECRAN DE CONNEXION -->
+        <div id="admin-login" class="card reveal" style="max-width:420px;margin:0 auto;padding:32px;">
+          <h2 style="margin-bottom:6px;" data-en="Administrator login">Connexion administrateur</h2>
+          <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:20px;" data-en="Enter your credentials to access the administration space.">Entrez vos identifiants pour accéder à l'espace d'administration.</p>
+          <form id="admin-login-form" class="form" autocomplete="off">
+            <div class="field">
+              <label for="admin-username" data-en="Username">Nom d'utilisateur</label>
+              <input type="text" id="admin-username" name="username" autocomplete="username" required />
+            </div>
+            <div class="field">
+              <label for="admin-password" data-en="Password">Mot de passe</label>
+              <input type="password" id="admin-password" name="password" autocomplete="current-password" required />
+            </div>
+            <p id="admin-login-error" style="color:#C0392B;font-weight:600;font-size:0.88rem;display:none;"></p>
+            <button type="submit" class="btn btn-green" style="justify-content:center;" data-en="Log in">Se connecter</button>
+          </form>
+    
+        </div>
+
+        <!-- ESPACE ADMIN -->
+        <div id="admin-space" style="display:none;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
+            <p style="margin:0;color:var(--text-muted);" data-en="Logged in as">Connecté en tant que <strong id="admin-name-label"></strong></p>
+            <button type="button" id="admin-logout" class="btn btn-outline" data-en="Log out">Se déconnecter</button>
+          </div>
+
+          <!-- FORMULAIRE DE PUBLICATION -->
+          <div class="card reveal" style="padding:28px 32px;margin-bottom:40px;">
+            <h2 style="margin-bottom:16px;" data-en="New publication">Nouvelle publication</h2>
+            <form id="post-form" class="form">
+              <div class="form-row">
+                <div class="field">
+                  <label for="post-title" data-en="Title">Titre</label>
+                  <input type="text" id="post-title" name="title" required />
+                </div>
+                <div class="field">
+                  <label for="post-type" data-en="Type">Type</label>
+                  <select id="post-type" name="post_type">
+                    <option value="announcement" data-en="Announcement">Annonce</option>
+                    <option value="document" data-en="Document">Document</option>
+                    <option value="link" data-en="Link">Lien</option>
+                    <option value="image" data-en="Image">Image</option>
+                    <option value="video" data-en="Video">Vidéo</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="post-body" data-en="Text">Texte</label>
+                <textarea id="post-body" name="body" rows="4"></textarea>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="post-file" data-en="File (image, document, or uploaded video)">Fichier (image, document, ou vidéo à uploader)</label>
+                  <input type="file" id="post-file" name="file" />
+                </div>
+                <div class="field">
+                  <label for="post-external" data-en="External link (YouTube, Vimeo, or any URL)">Lien externe (YouTube, Vimeo, ou toute URL)</label>
+                  <input type="url" id="post-external" name="external_url" placeholder="https://..." />
+                </div>
+              </div>
+              <div class="field">
+                <label for="post-visibility" data-en="Visibility">Visibilité</label>
+                <select id="post-visibility" name="visibility">
+                  <option value="members" data-en="Members only (internal space)">Membres uniquement (espace interne)</option>
+                  <option value="public" data-en="Public (visible on the site)">Public (visible sur le site)</option>
+                </select>
+              </div>
+              <p id="post-error" style="color:#C0392B;font-weight:600;font-size:0.88rem;display:none;"></p>
+              <button type="submit" class="btn btn-green" data-en="Publish">Publier</button>
+            </form>
+          </div>
+
+          <!-- LISTE DES PUBLICATIONS -->
+          <div class="section-header reveal" style="margin-bottom:24px;">
+            <span class="eyebrow" data-en="All publications">Toutes les publications</span>
+            <h2 data-en="Manage content">Gérer le contenu</h2>
+          </div>
+          <div id="posts-list" style="display:flex;flex-direction:column;gap:16px;max-width:760px;"></div>
+
+          <!-- ABONNES -->
+          <div class="section-header reveal" style="margin:48px 0 24px;">
+            <span class="eyebrow" data-en="Subscribers">Abonnés</span>
+            <h2 data-en="Newsletter subscriber list">Liste des abonnés</h2>
+          </div>
+          <div id="subscribers-list" style="max-width:760px;"></div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <div data-footer></div>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api-client.js"></script>
+  <script src="assets/js/components.js"></script>
+  <script src="assets/js/script.js"></script>
+  <script src="assets/js/pages/administration.js" defer></script>
+</body>
+</html>
