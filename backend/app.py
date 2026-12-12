@@ -26,7 +26,7 @@ from models import db, Admin, Post, Subscriber
 from emailer import notify_admin_new_subscriber, confirm_subscription
 from emailer import notify_admin_new_membership
 
-EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+EMAIL_RE = re.compile(r'^[^@\s<>"]+@[^@\s<>"]+\.[^@\s<>"]+$')  # sans chevrons ni guillemets (anti-injection HTML)
 PHONE_RE = re.compile(r"^[+\d][\d\s.\-()]{5,25}$")
 
 # ---------------------------------------------------------------------------
@@ -143,6 +143,15 @@ def verified_origin(view):
     return wrapped
 
 
+def _clean_text(value, max_len=100):
+    """Texte libre court : uniquement des chaînes, espaces normalisés, sans caractères
+    de contrôle ni chevrons. Toute autre valeur (None, nombre, liste...) donne une chaîne vide."""
+    if not isinstance(value, str):
+        return ""
+    value = re.sub(r"[\x00-\x1f\x7f<>]", " ", value)
+    return re.sub(r"\s+", " ", value).strip()[:max_len]
+
+
 def _valid_external_url(value):
     """N'accepte que http(s) : bloque les javascript:/data: stockés puis
     réinjectés en href côté admin (XSS stockée)."""
@@ -150,6 +159,10 @@ def _valid_external_url(value):
     if not value:
         return None
     if len(value) > 500:
+        return None
+    # Refuse guillemets, chevrons, espaces et caractères de contrôle : ils permettraient
+    # de sortir d'un attribut href="..." si le lien est un jour réinjecté en HTML.
+    if re.search(r"[\x00-\x20\"'<>`\\\x7f]", value):
         return None
     try:
         parts = urlparse(value)
@@ -373,13 +386,17 @@ def submit_adhesion():
     if len(full_name) > 150 or len(email) > 150 or len(phone) > 50:
         return jsonify({"error": "Champs trop longs"}), 400
 
+    final_country = (country or "Bénin")[:100]
+    is_benin = final_country == "Bénin"
     member = Member(
-        member_type=(data.get("member_type") or "Personne physique")[:50],
+        member_type=_clean_text(data.get("member_type"), 50) or "Personne physique",
         full_name=full_name,
         email=email,
         phone=phone,
-        country=(country or "Bénin")[:100],
-        dept_or_region=(data.get("dept") if country == "Bénin" else data.get("region") or "")[:100],
+        country=final_country,
+        dept_or_region=_clean_text(data.get("dept") if is_benin else data.get("region")),
+        commune=_clean_text(data.get("commune")) if is_benin else "",
+        arrondissement=_clean_text(data.get("arrondissement")) if is_benin else "",
         profile=((data.get("profile_other") if data.get("profile") == "Autre" else data.get("profile")) or "")[:100],
         motivation=(data.get("motivation") or "")[:2000],
     )
@@ -487,8 +504,27 @@ def public_config():
     return jsonify({"org": "UNJED-BENIN", "contact_email": "unjedbenin@gmail.com"})
 
 
+def _ensure_member_columns():
+    """db.create_all() ne modifie jamais une table qui existe déjà (cas de la base Render).
+    On ajoute donc les colonnes manquantes de `members`. Idempotent : sans effet si elles existent."""
+    from sqlalchemy import inspect, text
+    wanted = {"commune": "VARCHAR(100)", "arrondissement": "VARCHAR(100)"}  # constantes : pas d'entrée utilisateur
+    existing = {c["name"] for c in inspect(db.engine).get_columns("members")}
+    for name, ddl in wanted.items():
+        if name in existing:
+            continue
+        try:
+            with db.engine.begin() as conn:
+                conn.execute(text(f"ALTER TABLE members ADD COLUMN {name} {ddl}"))
+        except Exception:
+            # Un autre worker gunicorn l'a peut-être ajoutée entre-temps.
+            if name not in {c["name"] for c in inspect(db.engine).get_columns("members")}:
+                raise
+
+
 with app.app_context():
     db.create_all()
+    _ensure_member_columns()
     # Bootstrap admin UNIQUEMENT via variables d'environnement (jamais de mot de passe en dur).
     # Ex. sur Render : ADMIN_USERNAME / ADMIN_PASSWORD / ADMIN_DISPLAY_NAME.
     _env_user = os.environ.get("ADMIN_USERNAME", "").strip()

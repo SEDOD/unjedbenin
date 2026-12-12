@@ -300,6 +300,13 @@
       document.getElementById('dept-wrap').hidden = !isBenin;
       document.getElementById('dept').required = isBenin;
       document.getElementById('region-wrap').hidden = isBenin;
+      // Commune et arrondissement : saisie libre, uniquement pour le Bénin
+      document.getElementById('commune-wrap').hidden = !isBenin;
+      document.getElementById('arrondissement-wrap').hidden = !isBenin;
+      if (!isBenin) {
+        document.getElementById('commune').value = '';
+        document.getElementById('arrondissement').value = '';
+      }
       
       // Afficher le champ libre si 'Autre' est choisi
       var otherWrap = document.getElementById('country-other-wrap');
@@ -341,6 +348,19 @@
       <option>Donga</option><option>Littoral</option><option>Mono</option>
       <option>Ouémé</option><option>Plateau</option><option>Zou</option>
     </select>
+  </div>
+
+  <!-- Commune et arrondissement : champs libres (pas de liste), juste après le département -->
+  <div class="field" id="commune-wrap">
+    <label for="commune" data-en="Municipality (optional)">Commune (facultatif)</label>
+    <input type="text" id="commune" name="commune" maxlength="100" autocomplete="address-level2"
+           placeholder="Ex : Abomey-Calavi" data-en-placeholder="e.g. Abomey-Calavi" />
+  </div>
+
+  <div class="field" id="arrondissement-wrap">
+    <label for="arrondissement" data-en="Borough (optional)">Arrondissement (facultatif)</label>
+    <input type="text" id="arrondissement" name="arrondissement" maxlength="100" autocomplete="address-level3"
+           placeholder="Ex : Godomey" data-en-placeholder="e.g. Godomey" />
   </div>
 
   <div class="field" id="region-wrap" hidden>

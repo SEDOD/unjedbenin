@@ -8,6 +8,14 @@
 (function () {
   "use strict";
 
+  // Échappement HTML : tout texte venant de l'API est traité comme non fiable.
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function safeHttpUrl(u) { return /^https?:\/\/[^\s"'<>`\\]+$/i.test(u || "") ? u : null; }
+
   var API_BASE = (window.UNJED && typeof window.UNJED.apiBase === "function" && window.UNJED.apiBase())
     || (window.UNJED_CONFIG && window.UNJED_CONFIG.API_BASE)
     || "https://unjedbenin.onrender.com";
@@ -99,15 +107,15 @@
 
       var mediaHtml = "";
       if (post.file_url) {
-        mediaHtml = '<p style="font-size:0.82rem;"><a href="' + API_BASE + post.file_url + '" target="_blank" rel="noopener">Voir le fichier</a></p>';
+        mediaHtml = '<p style="font-size:0.82rem;"><a href="' + esc(API_BASE + post.file_url) + '" target="_blank" rel="noopener noreferrer">Voir le fichier</a></p>';
       }
-      if (post.external_url) {
-        mediaHtml += '<p style="font-size:0.82rem;"><a href="' + post.external_url + '" target="_blank" rel="noopener">' + post.external_url + '</a></p>';
+      if (safeHttpUrl(post.external_url)) {
+        mediaHtml += '<p style="font-size:0.82rem;"><a href="' + esc(post.external_url) + '" target="_blank" rel="noopener noreferrer">' + esc(post.external_url) + '</a></p>';
       }
       card.innerHTML =
         '<p style="color:var(--text-muted);font-size:0.78rem;margin-bottom:4px;">' +
           postTypeLabel(post.post_type) + " · " + (post.visibility === "public" ? "Public" : "Membres") +
-          (post.author ? " · " + post.author : "") +
+          (post.author ? " · " + esc(post.author) : "") +
         '</p>' +
         '<h3 style="margin-bottom:6px;"></h3>' +
         '<p></p>' +
@@ -137,7 +145,7 @@
         return;
       }
       subscribersList.innerHTML = "<p style='color:var(--text-muted);font-size:0.85rem;'>" + r.data.length + " abonné(s) : " +
-        r.data.map(function (s) { return s.email; }).join(", ") + "</p>";
+        r.data.map(function (s) { return esc(s.email); }).join(", ") + "</p>";
     });
   }
 

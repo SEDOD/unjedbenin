@@ -11,6 +11,14 @@
     || "https://unjedbenin.onrender.com";
   API_BASE = API_BASE.replace(/\/$/, "");
 
+  // Échappement HTML : tout texte venant de l'API est traité comme non fiable.
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function safeHttpUrl(u) { return /^https?:\/\/[^\s"'<>`\\]+$/i.test(u || "") ? u : null; }
+
   function youtubeEmbedUrl(url) {
     var m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([\w-]{11})/);
     return m ? "https://www.youtube.com/embed/" + m[1] : null;
@@ -46,9 +54,9 @@
         if (embedUrl) {
           mediaHtml = '<div class="video-thumb"><iframe src="' + embedUrl + '" style="width:100%;aspect-ratio:16/9;border:0;" allowfullscreen loading="lazy"></iframe></div>';
         } else if (p.file_url) {
-          mediaHtml = '<div class="video-thumb"><video src="' + API_BASE + p.file_url + '" controls style="width:100%;"></video></div>';
-        } else if (p.external_url) {
-          mediaHtml = '<div class="video-thumb"><a href="' + p.external_url + '" target="_blank" rel="noopener">Voir la vidéo</a></div>';
+          mediaHtml = '<div class="video-thumb"><video src="' + esc(API_BASE + p.file_url) + '" controls style="width:100%;"></video></div>';
+        } else if (safeHttpUrl(p.external_url)) {
+          mediaHtml = '<div class="video-thumb"><a href="' + esc(p.external_url) + '" target="_blank" rel="noopener noreferrer">Voir la vidéo</a></div>';
         } else {
           mediaHtml = "";
         }

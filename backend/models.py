@@ -86,6 +86,8 @@ class Member(db.Model):
     phone = db.Column(db.String(50), nullable=False)
     country = db.Column(db.String(100), nullable=False)
     dept_or_region = db.Column(db.String(100), nullable=True)
+    commune = db.Column(db.String(100), nullable=True)          # saisie libre (Bénin)
+    arrondissement = db.Column(db.String(100), nullable=True)   # saisie libre (Bénin)
     profile = db.Column(db.String(100), nullable=True, default="")
     motivation = db.Column(db.Text, nullable=True)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
@@ -99,6 +101,8 @@ class Member(db.Model):
             "phone": self.phone,
             "country": self.country,
             "dept_or_region": self.dept_or_region,
+            "commune": self.commune,
+            "arrondissement": self.arrondissement,
             "profile": self.profile,
             "motivation": self.motivation,
             "created_at": self.created_at.isoformat() if self.created_at else None,
