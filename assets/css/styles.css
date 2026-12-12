@@ -4005,3 +4005,114 @@ html[data-theme="dark"] .drawer-brand .brand-benin { color: #ff5a5a; }
 .xg-coded { font-family: monospace; font-size: 1.4rem; font-weight: 800; letter-spacing: 3px; text-align: center; padding: 18px 10px; margin: 14px 0; background: var(--surface-2); border-radius: 12px; word-break: break-word; }
 .xg-input { width: 100%; padding: 13px 16px; border: 2px solid var(--border); border-radius: 12px; font: inherit; font-size: 1.05rem; background: var(--surface); color: var(--text); }
 .xg-input:focus { outline: none; border-color: var(--green); }
+
+
+/* ========================================================================
+   Correctifs v1.9 (décembre 2026)
+   - Page Projets (CAC / UNJED-WOMEN) et carrousels de photos
+   - Organes du bureau (Commissariat aux Comptes, Secrétariat Permanent, CCC) :
+     mêmes cartes, centrées
+   - Logo rond du partenaire Lumiera Résine
+   ======================================================================== */
+
+/* ---------- Page Projets ---------- */
+.project-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 1.5rem; }
+.project-jump a {
+  padding: 0.55rem 1.15rem; border: 1px solid var(--border); border-radius: 999px;
+  background: var(--surface); color: var(--text);
+  font-family: var(--font-head); font-weight: 600; font-size: 0.85rem;
+  transition: border-color var(--transition), color var(--transition), transform var(--transition);
+}
+.project-jump a:hover, .project-jump a:focus-visible { border-color: var(--green); color: var(--green); transform: translateY(-2px); }
+.project { scroll-margin-top: calc(var(--header-h) + 16px); }
+.project:nth-of-type(even) { background: var(--surface-2); }
+.project-grid {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(1.75rem, 4.5vw, 3.75rem); align-items: center;
+}
+.project--reverse .project-media { order: 2; }
+.project-media, .project-body { min-width: 0; }
+.project-body .pill { margin-bottom: 0.9rem; }
+.project-body h2 { margin-bottom: 0.4rem; }
+.project-sub { margin: 0 0 0.35rem; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+.project-slogan { margin: 0.3rem 0 1.2rem; font-family: var(--font-serif); font-style: italic; font-size: 1.3rem; line-height: 1.35; color: var(--green); }
+.project-facts { margin: 1.2rem 0 0; }
+.project-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.5rem; }
+@media (max-width: 900px) {
+  .project-grid { grid-template-columns: 1fr; }
+  .project--reverse .project-media { order: 0; }
+}
+
+/* ---------- Carrousel de photos ---------- */
+.carousel { position: relative; }
+.carousel-viewport {
+  position: relative; aspect-ratio: 4 / 3; overflow: hidden;
+  border-radius: var(--radius-lg); background: #0e1511; box-shadow: var(--shadow-lg);
+  touch-action: pan-y; /* le balayage horizontal est géré par le script, le défilement vertical reste natif */
+}
+.carousel-viewport:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.carousel-track { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
+.carousel-slide {
+  position: absolute; inset: 0; opacity: 0; visibility: hidden;
+  transition: opacity 0.7s var(--ease), visibility 0s linear 0.7s;
+}
+.carousel-slide.is-active { opacity: 1; visibility: visible; transition: opacity 0.7s var(--ease), visibility 0s; }
+/* Fond flouté de la même photo : les photos verticales et horizontales remplissent le cadre sans être rognées */
+.carousel-bg {
+  position: absolute; top: -28px; left: -28px; width: calc(100% + 56px); height: calc(100% + 56px);
+  object-fit: cover; filter: blur(22px) brightness(0.6) saturate(1.1); pointer-events: none;
+}
+.carousel-slide img:not(.carousel-bg) { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; }
+.carousel-btn {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+  width: 44px; height: 44px; display: grid; place-items: center; padding: 0;
+  border: 0; border-radius: 50%; color: #fff; background: rgba(0, 0, 0, 0.48);
+  cursor: pointer; backdrop-filter: blur(4px); transition: background var(--transition), transform var(--transition);
+}
+.carousel-btn:hover, .carousel-btn:focus-visible { background: var(--green); }
+.carousel-btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.carousel-btn.prev { left: 12px; }
+.carousel-btn.next { right: 12px; }
+.carousel-bar { display: flex; align-items: center; gap: 0.9rem; margin-top: 0.85rem; }
+.carousel-pause {
+  flex: none; width: 36px; height: 36px; display: grid; place-items: center; padding: 0;
+  border: 1px solid var(--border); border-radius: 50%; background: var(--surface); color: var(--text); cursor: pointer;
+}
+.carousel-pause:hover { border-color: var(--green); color: var(--green); }
+.carousel-pause:focus-visible, .carousel-dot:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.carousel-pause .ic-play { display: none; }
+.carousel-pause.is-paused .ic-play { display: block; }
+.carousel-pause.is-paused .ic-pause { display: none; }
+.carousel-dots { display: flex; flex: 1; flex-wrap: wrap; gap: 0; min-width: 0; }
+.carousel-dot { /* zone de clic de 24 px, pastille visible de 10 px */
+  position: relative; width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer;
+}
+.carousel-dot::before {
+  content: ""; position: absolute; top: 50%; left: 50%; width: 10px; height: 10px; border-radius: 999px;
+  transform: translate(-50%, -50%); background: var(--gray-400); opacity: 0.55;
+  transition: width var(--transition), background var(--transition), opacity var(--transition);
+}
+.carousel-dot.is-active::before { width: 24px; background: var(--green); opacity: 1; }
+.carousel-count { flex: none; font-size: 0.85rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) {
+  .carousel-viewport { aspect-ratio: 1 / 1; }
+  .carousel-btn { width: 40px; height: 40px; }
+  .carousel-btn.prev { left: 8px; } .carousel-btn.next { right: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .carousel-slide, .carousel-slide.is-active, .carousel-dot::before { transition: none; }
+}
+
+/* ---------- Organes : cartes identiques et centrées (Commissariat, Secrétariat, CCC) ---------- */
+.org-members-grid.org-members-center {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 28px;
+}
+.org-members-center .member-card { flex: 0 1 300px; width: 300px; max-width: 100%; min-height: 0; }
+.org-members-center .member-photo { width: 150px; height: 150px; }
+.org-members-center .member-photo img.face-top { object-position: 50% 14%; }
+@media (max-width: 700px) {
+  .org-members-center .member-card { flex-basis: 100%; width: 100%; max-width: 340px; }
+}
+
+/* ---------- Partenaires : logo rond (Lumiera Résine) ---------- */
+.logo-box img.logo-round { width: 132px; height: 132px; max-width: 100%; border-radius: 50%; object-fit: cover; }

@@ -15,7 +15,8 @@
       { href: "statuts.html", fr: "Statuts", en: "Statutes" },
     ] },
     { label_fr: "Nos Actions", label_en: "Our Actions", children: [
-      { href: "projets.html", fr: "Projets &amp; Activités", en: "Projects &amp; Activities" },
+      { href: "projets.html", fr: "Projets", en: "Projects" },
+      { href: "activites.html", fr: "Activités", en: "Activities" },
       { href: "actualites.html", fr: "Actualités", en: "News" },
       { href: "multimedia.html", fr: "Multimédia", en: "Media" },
       { href: "jeu.html", fr: "Jeu éducatif", en: "Educational Game" },
@@ -176,6 +177,7 @@
             <ul>
               <li><a href="adhesion.html" data-en="Membership">Adhésion</a></li>
               <li><a href="projets.html" data-en="Our projects">Nos projets</a></li>
+              <li><a href="activites.html" data-en="Our activities">Nos activités</a></li>
               <li><a href="partenariats.html" data-en="Partnerships">Partenariats</a></li>
               <li><a href="adhesion.html" data-en="Become a member">Devenir membre</a></li>
               <li><a href="jeu.html" data-en="Educational game">Jeu éducatif</a></li>

@@ -59,12 +59,22 @@
         lang === "en" ? el.getAttribute("data-en-placeholder") : el.getAttribute("data-fr-placeholder")
       );
     });
+    // Textes alternatifs et libellés ARIA traduisibles : [data-alt-en] / [data-en-aria]
+    document.querySelectorAll("[data-alt-en]").forEach((el) => {
+      if (!el.hasAttribute("data-alt-fr")) el.setAttribute("data-alt-fr", el.getAttribute("alt") || "");
+      el.setAttribute("alt", lang === "en" ? el.getAttribute("data-alt-en") : el.getAttribute("data-alt-fr"));
+    });
+    document.querySelectorAll("[data-en-aria]").forEach((el) => {
+      if (!el.hasAttribute("data-fr-aria")) el.setAttribute("data-fr-aria", el.getAttribute("aria-label") || "");
+      el.setAttribute("aria-label", lang === "en" ? el.getAttribute("data-en-aria") : el.getAttribute("data-fr-aria"));
+    });
     root.setAttribute("lang", lang);
     localStorage.setItem("unjed-lang", lang);
     document.querySelectorAll(".lang-current").forEach((s) => {
       s.textContent = lang === "en" ? "EN" : "FR";
     });
     if (typeof refreshSeeMoreLabels === "function") refreshSeeMoreLabels();
+    document.dispatchEvent(new CustomEvent("unjed:lang", { detail: { lang: lang } }));
   }
 
   function toggleLang() {
@@ -477,6 +487,8 @@
         country: get("country"),
         country_other: get("country_other"),
         dept: get("dept"),
+        commune: get("commune"),
+        arrondissement: get("arrondissement"),
         region: get("region"),
         profile: get("profile"),
         profile_other: get("profile_other"),

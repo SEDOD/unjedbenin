@@ -248,3 +248,24 @@ Backend : voir `backend/README.md` (`COOKIE_SECURE=0`, `?api=http://127.0.0.1:50
 
 ---
 *Travaux : audit initial + refonte v1.1, correctifs v1.2→v1.8, audit sécurité/backend v1.2 (24/24 tests), architecture `assets/`+`backend/`, docs et CI — branche `eucher/refonte-professionnelle`, octobre 2026.*
+
+
+---
+
+## Mise à jour de décembre 2026
+
+**Pages**
+- `projets.html` : nouvelle page **Projets** (Culinary Art Challenge et UNJED-WOMEN) avec un carrousel de photos par projet (défilement automatique toutes les 5 s, flèches, points, balayage tactile, bouton pause, pause au survol, respect de « réduire les animations », FR/EN). Le script est dans `assets/js/pages/projets.js`.
+- `activites.html` : l'ancien contenu de « Projets & Activités » (6 piliers, impact), inchangé.
+- Menu « Nos Actions » : Projets · Activités · Actualités · Multimédia · Jeu éducatif.
+
+**Photos** : `leadership.jpg` remplace `leadership.png` ; `fourrier.jpg` et `saind.jpg` ajoutées (elles manquaient) ; logo Lumiera Résine remplacé (affiché en rond) ; photos des projets dans `public/images/projets/`.
+
+**Présentation** : le Commissariat aux Comptes, le Secrétariat Permanent et la CCC utilisent la même grille de cartes centrées (`org-members-center`). Les boutons « Voir plus » avaient des identifiants en double : chacun ouvre maintenant sa propre biographie (les cartes sans biographie complète n'ont plus de bouton).
+
+**Adhésion** : après le département, deux champs libres **Commune** et **Arrondissement** (facultatifs, Bénin uniquement). Côté serveur, deux colonnes sont ajoutées automatiquement à la table `members` au démarrage (`_ensure_member_columns`, sans risque si elles existent déjà) : il suffit de redéployer le backend sur Render.
+
+**Sécurité**
+- Les contenus venant de l'API sont échappés dans `multimedia.js` et `administration.js` (y compris les e-mails des abonnés, qui pouvaient injecter du HTML dans la page d'administration).
+- Le serveur refuse les liens externes et les e-mails contenant des guillemets, chevrons ou espaces.
+- Une adhésion envoyée sans `dept` ne provoque plus d'erreur 500.
